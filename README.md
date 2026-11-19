@@ -40,9 +40,10 @@ you how much of the plan is left. The proxy fixes exactly that:
 
 ## Quick start from zero
 
-Requirements: [Go 1.27+](https://go.dev), git. Everything below runs on the user's
-machine; nothing listens outside loopback. The first start creates its own config file
-with working defaults — no hand-written configuration needed.
+Requirements: an active [OpenCode Go](https://opencode.ai/docs/console/go)
+subscription (from $10/month), [Go 1.27+](https://go.dev), git. Everything below runs
+on the user's machine; nothing listens outside loopback. The first start creates its
+own config file with working defaults — no hand-written configuration needed.
 
 ### macOS
 
@@ -118,10 +119,11 @@ then merge this into `~/.claude/settings.json` — keep whatever is already ther
 }
 ```
 
-The token comes from your [OpenCode Go](https://opencode.ai/docs/console/go)
-subscription; the proxy forwards it to the gateway untouched, and no Claude.ai login
-is involved. For a one-off run you can export the same two variables in the shell
-instead of editing the file.
+To get the token: sign in to the [OpenCode Console](https://opencode.ai/console),
+subscribe to Go (or Go Plus / Go Teams), add your billing details and copy your API
+key — that key is the token. The proxy forwards it to the gateway untouched, and no
+Claude.ai login is involved. For a one-off run you can export the same two variables
+in the shell instead of editing the file.
 
 Restart Claude Code and send a message — it already goes through the proxy. Without
 a picker, the built-in model names resolve to `models.default` from `config.json`,
