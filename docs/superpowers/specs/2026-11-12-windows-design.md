@@ -183,3 +183,14 @@ CLI-полнотой, в матрице поддержки desktop честно 
 
 CLI-полнота: ~день. Desktop — сверху, по результату разведки. План реализации —
 отдельным документом в `plans/` после ревью этой спеки.
+
+## Статус реализации
+
+- 2026-11-12: CLI-часть реализована (коммит `cfb6dac`): windows-ветка путей с
+  фолбэком, `POST /admin/shutdown` (общий дрейн с SIGTERM, httptest-тесты),
+  XML-шаблон задачи, install/smoke/restart/uninstall.ps1, лог жизненного цикла
+  в `var\service.log` для windowsgui-сборки, CI: windows-latest — ворота,
+  синтаксис ps1 и smoke.ps1 гоняются в CI. Локально: полный `go test -race`
+  зелёный, `GOOS=windows` сборка, живой POST → дрейн → exit 0, SIGTERM без
+  регрессий. README дополнен разделом Windows (сборка, install.ps1, кросс-сборка) с честной пометкой о pending-приёмке.
+- Живая приёмка на Windows (критерии выше + открытые вопросы 1–4) — pending.

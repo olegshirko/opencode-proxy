@@ -13,7 +13,7 @@ Qwen, MiniMax и другие — для Claude Desktop и Claude Code, и де�
 |---|---|
 | macOS | Полная: сервис, профиль десктоп-приложения, строка статуса, поиск, ночное обновление |
 | Linux | Полная для Claude Code CLI: systemd user service, пикер моделей, строка статуса, поиск, ночное обновление |
-| Windows | Планируется (фаза 2) |
+| Windows | CLI: скрипты сборки и установки есть; живая приёмка на реальной машине pending |
 
 ## Зачем
 
@@ -98,6 +98,63 @@ make verify                          # админ-статус отвечает;
 снимает.
 
 **Обновление**: `git pull && make install`.
+
+### Windows
+
+Windows 10/11, CLI-клиенты. Интеграции с десктоп-приложением пока нет (ждёт живой
+разведки); остальное работает, скрипты в репозитории. Сборка и установка — на самой
+Windows-машине:
+
+```powershell
+winget install GoLang.Go              # пропустите, если Go уже установлен
+git clone https://github.com/olegshirko/opencode-proxy.git
+cd opencode-proxy
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+```
+
+`install.ps1` гоняет тесты, собирает `opencode-proxy.exe` с `-H windowsgui` (без окна
+консоли), делает smoke-прогон кандидата на запасном порту, грейсфул-стоп старого
+экземпляра через `POST /admin/shutdown`, ставит бинарники в
+`%LOCALAPPDATA%\Programs\opencode-proxy\`, копирует `models.json` в
+`%APPDATA%\opencode-proxy\` и регистрирует задачу Task Scheduler: старт при логине,
+самоподъём не дольше 5 минут после падения. Конфиг самосоздаётся в
+`%APPDATA%\opencode-proxy\config.json`; состояние и `service.log` —
+в `%LOCALAPPDATA%\opencode-proxy\var\`.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:4000/admin/status   # проверка
+powershell -File scripts\restart.ps1                  # рестарт (сначала дрейн)
+powershell -File scripts\uninstall.ps1                # снять; конфиг остаётся
+```
+
+Дальше настройте CLI в разделе [Claude Code](#claude-code) ниже; блок пикера моделей
+для Windows выдаёт:
+
+```powershell
+go run .\cmd\genmodels -settings
+```
+
+**Только собрать** (без установки):
+
+```powershell
+go build -ldflags "-H windowsgui" -o bin\opencode-proxy.exe .\cmd\opencode-proxy
+go build -o bin\genmodels.exe .\cmd\genmodels
+go build -o bin\statusline.exe .\statusline
+```
+
+`-H windowsgui` обязателен для задачи в планировщике (иначе мигает окно консоли);
+логи жизненного цикла при этом идут в `var\service.log`.
+
+**Кросс-сборка** с macOS или Linux (собирать где угодно, ставить на Windows):
+
+```bash
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui" -o dist/opencode-proxy.exe ./cmd/opencode-proxy
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o dist/genmodels.exe ./cmd/genmodels
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o dist/statusline.exe ./statusline
+```
+
+Для Windows на ARM — `GOARCH=arm64`. Скрипты (`install.ps1`, `smoke.ps1`, `schtasks`)
+выполняются только на Windows.
 
 ## Claude Code
 

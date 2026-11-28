@@ -12,7 +12,7 @@ of the monthly allowance is accounted for. One Go binary, no dependencies.
 |---|---|
 | macOS | Full: service, desktop-app profile, status line, search, nightly refresh |
 | Linux | Full for Claude Code CLI: systemd user service, model picker, status line, search, nightly refresh |
-| Windows | Coming (phase 2) |
+| Windows | CLI: build and install scripts shipped; live acceptance on real hardware pending |
 
 ## Why
 
@@ -97,6 +97,63 @@ nightly refresh as on macOS (daily 04:17, catches up after downtime). Log:
 removes it.
 
 **Update**: `git pull && make install`.
+
+### Windows
+
+Windows 10/11, CLI clients. The desktop-app integration is not supported yet (it is
+pending live research); everything else works and the scripts are shipped. Build and
+install on the Windows machine itself:
+
+```powershell
+winget install GoLang.Go              # skip if Go is already there
+git clone https://github.com/olegshirko/opencode-proxy.git
+cd opencode-proxy
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+```
+
+`install.ps1` runs the tests, builds `opencode-proxy.exe` with `-H windowsgui` (no
+console window), smoke-tests the candidate on a spare port, gracefully stops the old
+instance via `POST /admin/shutdown`, installs the binaries to
+`%LOCALAPPDATA%\Programs\opencode-proxy\`, copies `models.json` to
+`%APPDATA%\opencode-proxy\`, and registers a Task Scheduler task that starts at logon
+and heals itself within 5 minutes of a crash. The config self-creates at
+`%APPDATA%\opencode-proxy\config.json`; state and `service.log` live in
+`%LOCALAPPDATA%\opencode-proxy\var\`.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:4000/admin/status   # verify
+powershell -File scripts\restart.ps1                  # restart (drains first)
+powershell -File scripts\uninstall.ps1                # remove; config is kept
+```
+
+Then set up the CLI in [Claude Code](#claude-code) below; the model-picker block for
+Windows comes from:
+
+```powershell
+go run .\cmd\genmodels -settings
+```
+
+**Build only** (no installation):
+
+```powershell
+go build -ldflags "-H windowsgui" -o bin\opencode-proxy.exe .\cmd\opencode-proxy
+go build -o bin\genmodels.exe .\cmd\genmodels
+go build -o bin\statusline.exe .\statusline
+```
+
+`-H windowsgui` is required for the scheduled task (otherwise a console window
+flashes); lifecycle logs go to `var\service.log` instead of stderr.
+
+**Cross-compile** from macOS or Linux (build anywhere, install on Windows):
+
+```bash
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui" -o dist/opencode-proxy.exe ./cmd/opencode-proxy
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o dist/genmodels.exe ./cmd/genmodels
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o dist/statusline.exe ./statusline
+```
+
+Use `GOARCH=arm64` for Windows on ARM. The scripts (`install.ps1`, `smoke.ps1`,
+`schtasks`) run on Windows only.
 
 ## Claude Code
 
