@@ -1,9 +1,9 @@
 {
   "models": [
     {
-      "id": "beam-free",
-      "picker": "claude-Beam-Free",
-      "label": "Beam Free",
+      "id": "beam-contributor",
+      "picker": "claude-Beam-Contributor",
+      "label": "Beam Contributor",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "max",
       "supports_1m": true,
@@ -22,27 +22,12 @@
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "max",
       "supports_1m": true,
-      "available": false,
+      "available": true,
       "context": 1000000,
       "pricing": {
         "input": 0.1,
         "output": 0.5,
         "cache_read": 0.01
-      }
-    },
-    {
-      "id": "crouton-alpha-free",
-      "picker": "claude-Crouton-Alpha-Free",
-      "label": "Crouton Alpha Free",
-      "behaves_as": "claude-sonnet-5-5",
-      "max_effort": "max",
-      "supports_1m": true,
-      "available": false,
-      "context": 1048576,
-      "pricing": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
       }
     },
     {
@@ -63,7 +48,7 @@
     {
       "id": "deepseek-v4.1-flash",
       "picker": "claude-DS41-Flash",
-      "label": "DeepSeek V4.1 Flash",
+      "label": "DeepSeek V4.1 Flash 1214",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "max",
       "supports_1m": true,
@@ -76,28 +61,13 @@
       }
     },
     {
-      "id": "glm-5.2",
-      "picker": "claude-GL-5.2",
-      "label": "GLM-5.2",
-      "behaves_as": "claude-sonnet-5-5",
-      "max_effort": "max",
-      "supports_1m": true,
-      "available": true,
-      "context": 1000000,
-      "pricing": {
-        "input": 1.4,
-        "output": 4.4,
-        "cache_read": 0.26
-      }
-    },
-    {
       "id": "glm-5.3",
       "picker": "claude-GL-5.3",
       "label": "GLM-5.3",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "max",
       "supports_1m": true,
-      "available": true,
+      "available": false,
       "context": 1000000,
       "pricing": {
         "input": 1.4,
@@ -121,13 +91,28 @@
       }
     },
     {
+      "id": "glm-5.4",
+      "picker": "claude-GLM-5.4",
+      "label": "GLM-5.4",
+      "behaves_as": "claude-sonnet-5-5",
+      "max_effort": "max",
+      "supports_1m": true,
+      "available": true,
+      "context": 1000000,
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26
+      }
+    },
+    {
       "id": "gpt-5.6-luna",
       "picker": "claude-Luna-5.6",
       "label": "GPT-5.6 Luna",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "max",
       "supports_1m": true,
-      "available": false,
+      "available": true,
       "context": 1050000,
       "pricing": {
         "input": 0.2,
@@ -142,11 +127,26 @@
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "max",
       "supports_1m": true,
-      "available": false,
+      "available": true,
       "context": 1050000,
       "pricing": {
         "input": 0.1,
         "output": 0.5,
+        "cache_read": 0.01
+      }
+    },
+    {
+      "id": "gpt-6-luna-decision",
+      "picker": "claude-GPT-6-Luna-Decision",
+      "label": "GPT-6 Luna Decision",
+      "behaves_as": "claude-sonnet-5-5",
+      "max_effort": "low",
+      "supports_1m": true,
+      "available": false,
+      "context": 1050000,
+      "pricing": {
+        "input": 0.1,
+        "output": 0,
         "cache_read": 0.01
       }
     },
@@ -160,9 +160,39 @@
       "available": true,
       "context": 1048576,
       "pricing": {
-        "input": 2,
-        "output": 10,
-        "cache_read": 0.1
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2
+      }
+    },
+    {
+      "id": "gemini-decision-1",
+      "picker": "claude-Gemini-Decision-1",
+      "label": "Gemini Decision 1",
+      "behaves_as": "claude-sonnet-5",
+      "max_effort": "low",
+      "supports_1m": false,
+      "available": false,
+      "context": 262144,
+      "pricing": {
+        "input": 0.1,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "id": "gemini-embedding-2",
+      "picker": "claude-Gemini-Embedding-2",
+      "label": "Gemini Embedding 2",
+      "behaves_as": "claude-sonnet-5",
+      "max_effort": "low",
+      "supports_1m": false,
+      "available": false,
+      "context": 8192,
+      "pricing": {
+        "input": 0.2,
+        "output": 0,
+        "cache_read": 0
       }
     },
     {
@@ -181,21 +211,6 @@
       }
     },
     {
-      "id": "hy3",
-      "picker": "claude-H3",
-      "label": "Hy3",
-      "behaves_as": "claude-sonnet-5",
-      "max_effort": "high",
-      "supports_1m": false,
-      "available": true,
-      "context": 256000,
-      "pricing": {
-        "input": 0.14,
-        "output": 0.58,
-        "cache_read": 0.035
-      }
-    },
-    {
       "id": "hy4",
       "picker": "claude-Hy4",
       "label": "Hy4",
@@ -211,18 +226,18 @@
       }
     },
     {
-      "id": "hy4-preview",
-      "picker": "claude-Hy4-preview",
-      "label": "Hy4 preview",
+      "id": "hy4-flash",
+      "picker": "claude-Hy4-flash",
+      "label": "Hy4 flash",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "high",
       "supports_1m": true,
-      "available": true,
-      "context": 1024000,
+      "available": false,
+      "context": 1048576,
       "pricing": {
-        "input": 0.834,
-        "output": 2.501,
-        "cache_read": 0.042
+        "input": 0.07,
+        "output": 0.281,
+        "cache_read": 0.003
       }
     },
     {
@@ -241,18 +256,18 @@
       }
     },
     {
-      "id": "kimi-k2.7-code",
-      "picker": "claude-K27-Code",
-      "label": "Kimi K2.7 Code",
+      "id": "jev-1.14",
+      "picker": "claude-Jev-1.14",
+      "label": "Jev 1.14",
       "behaves_as": "claude-sonnet-5",
       "max_effort": "low",
       "supports_1m": false,
-      "available": true,
-      "context": 262144,
+      "available": false,
+      "context": 64000,
       "pricing": {
-        "input": 0.95,
-        "output": 4,
-        "cache_read": 0.19
+        "input": 0.042,
+        "output": 0,
+        "cache_read": 0
       }
     },
     {
@@ -286,13 +301,13 @@
       }
     },
     {
-      "id": "longcat-2.0",
-      "picker": "claude-LC-2.0",
-      "label": "LongCat-2.0",
+      "id": "longcat-2.5",
+      "picker": "claude-LongCat-2.5",
+      "label": "LongCat-2.5",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "low",
       "supports_1m": true,
-      "available": true,
+      "available": false,
       "context": 1000000,
       "pricing": {
         "input": 0.3,
@@ -346,18 +361,48 @@
       }
     },
     {
+      "id": "minimax-m4",
+      "picker": "claude-MiniMax-M4",
+      "label": "MiniMax M4",
+      "behaves_as": "claude-sonnet-5-5",
+      "max_effort": "max",
+      "supports_1m": true,
+      "available": true,
+      "context": 1000000,
+      "pricing": {
+        "input": 0.8,
+        "output": 3.1,
+        "cache_read": 0.05
+      }
+    },
+    {
       "id": "minimax-m3",
       "picker": "claude-MM3",
       "label": "MiniMax-M3",
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "low",
       "supports_1m": true,
-      "available": true,
+      "available": false,
       "context": 1000000,
       "pricing": {
         "input": 0.3,
         "output": 1.2,
         "cache_read": 0.06
+      }
+    },
+    {
+      "id": "muse-ember-1.1-free",
+      "picker": "claude-Muse-Ember-1.1-Free",
+      "label": "Muse Ember 1.1 Free",
+      "behaves_as": "claude-sonnet-5-5",
+      "max_effort": "max",
+      "supports_1m": true,
+      "available": false,
+      "context": 1048576,
+      "pricing": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
       }
     },
     {
@@ -391,6 +436,21 @@
       }
     },
     {
+      "id": "qwen3-embedding-8b",
+      "picker": "claude-Qwen3-Embedding-8B",
+      "label": "Qwen3 Embedding 8B",
+      "behaves_as": "claude-sonnet-5",
+      "max_effort": "low",
+      "supports_1m": false,
+      "available": false,
+      "context": 32768,
+      "pricing": {
+        "input": 0.01,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
       "id": "qwen3.7-plus",
       "picker": "claude-Q37-Plus",
       "label": "Qwen3.7 Plus",
@@ -412,7 +472,7 @@
       "behaves_as": "claude-sonnet-5-5",
       "max_effort": "xhigh",
       "supports_1m": true,
-      "available": true,
+      "available": false,
       "context": 1000000,
       "pricing": {
         "input": 0.15,
@@ -436,11 +496,26 @@
       }
     },
     {
-      "id": "step-5-preview",
-      "picker": "claude-Step-5-Preview",
-      "label": "Step 5 Preview",
+      "id": "qwen4-max",
+      "picker": "claude-Qwen4-Max",
+      "label": "Qwen4 Max",
       "behaves_as": "claude-sonnet-5-5",
-      "max_effort": "high",
+      "max_effort": "xhigh",
+      "supports_1m": true,
+      "available": true,
+      "context": 1000000,
+      "pricing": {
+        "input": 1.5,
+        "output": 4.5,
+        "cache_read": 0.075
+      }
+    },
+    {
+      "id": "step-5",
+      "picker": "claude-Step-5",
+      "label": "Step 5",
+      "behaves_as": "claude-sonnet-5-5",
+      "max_effort": "max",
       "supports_1m": true,
       "available": true,
       "context": 1000000,
@@ -448,6 +523,36 @@
         "input": 1,
         "output": 2.7,
         "cache_read": 0.1
+      }
+    },
+    {
+      "id": "subq-savant-1.4-free",
+      "picker": "claude-SubQ-Savant-1.4-Free",
+      "label": "SubQ Savant 1.4 Free",
+      "behaves_as": "claude-sonnet-5-5",
+      "max_effort": "max",
+      "supports_1m": true,
+      "available": false,
+      "context": 4194304,
+      "pricing": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "id": "text-embedding-3-small",
+      "picker": "claude-text-embedding-3-small",
+      "label": "text-embedding-3-small",
+      "behaves_as": "claude-sonnet-5",
+      "max_effort": "low",
+      "supports_1m": false,
+      "available": false,
+      "context": 8192,
+      "pricing": {
+        "input": 0.02,
+        "output": 0,
+        "cache_read": 0
       }
     }
   ]
